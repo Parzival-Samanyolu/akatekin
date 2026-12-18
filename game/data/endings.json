@@ -1,0 +1,50 @@
+{
+  "requires_flag": "final_chapter",
+  "default": "peaceful",
+  "endings": [
+    {
+      "id": "national",
+      "title": "Milli Son",
+      "fight": "",
+      "text": "Giray Han sınavı geçtiğini söyledi ve Murad’ı kendi eliyle teslim etti. Kırım’da herkes adını biliyor artık.",
+      "when": [
+        {
+          "key": "nationalism",
+          "op": ">=",
+          "value": 12
+        },
+        {
+          "key": "nationalism",
+          "op": ">",
+          "value": "peace"
+        }
+      ]
+    },
+    {
+      "id": "religious",
+      "title": "Gönül Sonu",
+      "fight": "giray_hard",
+      "text": "Yol boyu herkesi sözle ikna ettin. Han’ı bile, ama zor oldu. Murad özgür, Han da artık dinliyor.",
+      "when": [
+        {
+          "key": "persuasion",
+          "op": ">=",
+          "value": 12
+        }
+      ]
+    },
+    {
+      "id": "peaceful",
+      "title": "Barış Sonu",
+      "fight": "giray",
+      "text": "Kimseye kıyamadın. Han’la bile barıştın. Murad özgür, Kırım’da yollar yeniden açık.",
+      "when": [
+        {
+          "key": "peace",
+          "op": ">=",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

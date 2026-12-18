@@ -1,0 +1,32 @@
+{
+  "kutahya_food": {
+    "name": "Kütahya food shop",
+    "stock": [
+      {
+        "item": "etli_ekmek",
+        "limit": 0
+      },
+      {
+        "item": "sirab",
+        "limit": 0
+      }
+    ]
+  },
+  "bazaar_food": {
+    "name": "Bahçesaray börekçisi",
+    "stock": [
+      {
+        "item": "cig_borek",
+        "limit": 0
+      },
+      {
+        "item": "ayran",
+        "limit": 0
+      },
+      {
+        "item": "sirab",
+        "limit": 0
+      }
+    ]
+  }
+}

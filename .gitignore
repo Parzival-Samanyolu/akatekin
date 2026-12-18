@@ -1,0 +1,12 @@
+# Classmate photos are private references, never committed
+*.jpg
+*.jpeg
+*.jpe
+*.heic
+*.HEIC
+
+dist/
+.superpowers/
+.godot/
+*.tmp
+.DS_Store

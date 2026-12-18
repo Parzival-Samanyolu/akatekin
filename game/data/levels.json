@@ -1,0 +1,12 @@
+{
+ "coast":{"name":"Kırım kıyısı","theme":"coast"},
+ "road":{"name":"Han yolu","theme":"road"},
+ "town":{"name":"Kütahya","theme":"town"},
+ "usb":{"name":"Bilge’nin evi","theme":"house"},
+ "console":{"name":"Halil Efe’nin evi","theme":"gamer"},
+ "forest":{"name":"Keko ormanı","theme":"forest"},
+ "court":{"name":"Gizli tenis kortu","theme":"court"},
+ "meadow":{"name":"Akmescit çayırı","theme":"meadow"},
+ "bazaar":{"name":"Bahçesaray çarşısı","theme":"bazaar"},
+ "palace":{"name":"Han Sarayı","theme":"palace"}
+}

@@ -1,0 +1,18 @@
+config_version=5
+[application]
+config/name="Akatekin"
+run/main_scene="res://scenes/main.tscn"
+config/icon="res://icon.png"
+boot_splash/bg_color=Color(0.078, 0.075, 0.137, 1)
+boot_splash/show_image=false
+[display]
+window/size/viewport_width=320
+window/size/viewport_height=180
+window/size/window_width_override=960
+window/size/window_height_override=540
+window/stretch/mode="viewport"
+window/stretch/aspect="keep"
+window/stretch/scale_mode="integer"
+[rendering]
+renderer/rendering_method="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0

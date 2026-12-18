@@ -1,0 +1,504 @@
+{
+  "practice": {
+    "actor": "ekojan",
+    "flavor": [
+      "Ekojan omuzlarını esnetiyor. Gölgesi bütün kumsalı kaplıyor.",
+      "Ekojan: “Fena değil. Bir daha!”",
+      "Dalgalar sakin. Ekojan’ın sabrı da."
+    ],
+    "name": "Ekojan",
+    "words": [
+      "ama",
+      "yani",
+      "bir de",
+      "şimdi"
+    ],
+    "enemy_hp": 20,
+    "kick_damage": 5,
+    "nonlethal": true,
+    "damage": 0,
+    "bullet_speed": 40,
+    "spawn_interval": 1.4,
+    "knife_chance": 0.0,
+    "invulnerable": 1.5,
+    "spare_needs": {
+      "either": 1
+    },
+    "reward": {
+      "xp": 5,
+      "coins": 5
+    }
+  },
+  "keko": {
+    "actor": "keko",
+    "flavor": [
+      "Keko bıçakla havaya elma çiziyor.",
+      "Keko yolu sana soruyor. Sen de bilmiyorsun.",
+      "Keko’nun karnı guruldadı. Seninki de."
+    ],
+    "name": "Keko",
+    "words": [
+      "ama",
+      "yani",
+      "bir de",
+      "şimdi"
+    ],
+    "enemy_hp": 30,
+    "kick_damage": 12,
+    "nonlethal": false,
+    "damage": 4,
+    "bullet_speed": 65,
+    "spawn_interval": 0.8,
+    "knife_chance": 1.0,
+    "invulnerable": 1.0,
+    "spare_needs": {
+      "kick": 1
+    },
+    "reward": {
+      "xp": 15,
+      "coins": 10
+    }
+  },
+  "talker": {
+    "actor": "talker",
+    "flavor": [
+      "İmam Hatipli daha girişin girişinde.",
+      "“…ve bu yüzden, ikinci olarak…” Birinciyi kaçırdın.",
+      "Kelimeler havada uçuşuyor. Bazıları dipnot."
+    ],
+    "name": "İmam Hatipli",
+    "words": [
+      "ama",
+      "yani",
+      "bir de",
+      "şimdi"
+    ],
+    "enemy_hp": 24,
+    "kick_damage": 8,
+    "nonlethal": false,
+    "damage": 3,
+    "bullet_speed": 62,
+    "spawn_interval": 0.7,
+    "knife_chance": 0.0,
+    "invulnerable": 1.0,
+    "spare_needs": {
+      "talk": 2
+    },
+    "reward": {
+      "xp": 20,
+      "coins": 15
+    }
+  },
+  "keko2": {
+    "actor": "keko",
+    "flavor": [
+      "Keko elmayı soydu, kabuğunu sana fırlattı.",
+      "Keko: “Abi bu orman hep aynı ağaç mı?”",
+      "Keko’nun bıçağında elma suyu parlıyor."
+    ],
+    "name": "Keko",
+    "words": [
+      "ama",
+      "yani",
+      "abi"
+    ],
+    "enemy_hp": 30,
+    "kick_damage": 12,
+    "nonlethal": false,
+    "damage": 4,
+    "bullet_speed": 65,
+    "spawn_interval": 0.8,
+    "knife_chance": 1.0,
+    "ball_chance": 0.0,
+    "invulnerable": 1.0,
+    "spare_needs": {
+      "kick": 1
+    },
+    "reward": {
+      "xp": 15,
+      "coins": 10
+    }
+  },
+  "keko3": {
+    "actor": "keko",
+    "flavor": [
+      "Keko hem bıçak sallıyor hem sohbet ediyor.",
+      "Keko: “Kanka bir dakika, Reis’e soralım.”",
+      "Keko çekirdek çitliyor. Kabuklar sana geliyor."
+    ],
+    "name": "Keko",
+    "words": [
+      "kanka",
+      "abi",
+      "naber"
+    ],
+    "enemy_hp": 36,
+    "kick_damage": 12,
+    "nonlethal": false,
+    "damage": 4,
+    "bullet_speed": 64,
+    "spawn_interval": 0.75,
+    "knife_chance": 0.5,
+    "ball_chance": 0.0,
+    "invulnerable": 1.0,
+    "spare_needs": {
+      "kick": 1
+    },
+    "reward": {
+      "xp": 18,
+      "coins": 12
+    }
+  },
+  "kekoreis": {
+    "actor": "kekoreis",
+    "flavor": [
+      "Keko Reis güneş gözlüğünü düzeltti. Ormanda güneş yok.",
+      "Keko Reis: “Bu orman benim. Haritası Rodin’de.”",
+      "Keko Reis’in altın zinciri şıngırdıyor."
+    ],
+    "name": "Keko Reis",
+    "words": [
+      "reis",
+      "kral",
+      "usta",
+      "efsane"
+    ],
+    "enemy_hp": 60,
+    "kick_damage": 14,
+    "nonlethal": false,
+    "damage": 5,
+    "bullet_speed": 70,
+    "spawn_interval": 0.65,
+    "knife_chance": 0.6,
+    "ball_chance": 0.0,
+    "invulnerable": 1.0,
+    "spare_needs": {
+      "kick": 2
+    },
+    "reward": {
+      "xp": 30,
+      "coins": 20
+    }
+  },
+  "suleyman_court": {
+    "actor": "suleyman",
+    "flavor": [
+      "Süleyman servis atıyor. Top görünmüyor bile.",
+      "Süleyman: “Skor? Ben hiç saymam, hep kazanırım.”",
+      "Kortun çizgileri bile Süleyman’dan yana."
+    ],
+    "name": "Süleyman",
+    "words": [
+      "out",
+      "ace",
+      "15-0"
+    ],
+    "enemy_hp": 999,
+    "kick_damage": 1,
+    "nonlethal": true,
+    "damage": 0,
+    "bullet_speed": 70,
+    "spawn_interval": 0.5,
+    "knife_chance": 0.0,
+    "ball_chance": 1.0,
+    "invulnerable": 1.0,
+    "spare_needs": {
+      "talk": 99
+    },
+    "reward": {
+      "xp": 0,
+      "coins": 0
+    },
+    "max_rounds": 3
+  },
+  "debate1": {
+    "actor": "debater",
+    "flavor": [
+      "Münazaracı defterini açtı. Üç sayfa kaynakça var.",
+      "“Murad kendini kurtaramaz mı sanki?” Haklı olabilir.",
+      "Münazaracı süre tutuyor. Senin süren bitti."
+    ],
+    "name": "Münazaracı",
+    "words": [
+      "eşitlik",
+      "hak",
+      "söz",
+      "fikir"
+    ],
+    "enemy_hp": 28,
+    "kick_damage": 9,
+    "nonlethal": false,
+    "damage": 4,
+    "bullet_speed": 62,
+    "spawn_interval": 0.75,
+    "knife_chance": 0.0,
+    "ball_chance": 0.0,
+    "invulnerable": 1.0,
+    "spare_needs": {
+      "talk": 1
+    },
+    "reward": {
+      "xp": 20,
+      "coins": 12
+    }
+  },
+  "debate2": {
+    "actor": "debater",
+    "flavor": [
+      "Münazaracı itirazını sıraya koydu. Sıra uzun.",
+      "“Kaynağın ne?” Kaynağın Ekojan. Yetmiyor.",
+      "Münazaracı kahvesini içiyor. Senin kahven yok."
+    ],
+    "name": "Münazaracı",
+    "words": [
+      "argüman",
+      "kanıt",
+      "itiraz"
+    ],
+    "enemy_hp": 30,
+    "kick_damage": 9,
+    "nonlethal": false,
+    "damage": 4,
+    "bullet_speed": 64,
+    "spawn_interval": 0.7,
+    "knife_chance": 0.0,
+    "ball_chance": 0.0,
+    "invulnerable": 1.0,
+    "spare_needs": {
+      "talk": 1
+    },
+    "reward": {
+      "xp": 20,
+      "coins": 12
+    }
+  },
+  "zehra": {
+    "actor": "zehra",
+    "flavor": [
+      "Zehra kollarını kavuşturdu. Çayır bile sustu.",
+      "Zehra: “Bir kahraman daha. Ne kadar orijinal.”",
+      "Zehra’nın itirazları alfabetik sırada geliyor."
+    ],
+    "name": "Zehra",
+    "words": [
+      "hayır",
+      "asla",
+      "itiraz!",
+      "kanıtla"
+    ],
+    "enemy_hp": 50,
+    "kick_damage": 10,
+    "nonlethal": false,
+    "damage": 5,
+    "bullet_speed": 72,
+    "spawn_interval": 0.62,
+    "knife_chance": 0.0,
+    "ball_chance": 0.0,
+    "invulnerable": 1.0,
+    "spare_needs": {
+      "talk": 3
+    },
+    "reward": {
+      "xp": 40,
+      "coins": 25
+    }
+  },
+  "tax1": {
+    "actor": "taxman",
+    "flavor": [
+      "Vergi memuru defterine bir şey yazdı. Senin adını.",
+      "“Kıyıya çıkış harcı, yürüme harcı, nefes harcı…”",
+      "Vergi memuru akçe sayıyor. Senin akçelerini."
+    ],
+    "name": "Vergi memuru",
+    "words": [
+      "vergi",
+      "harç",
+      "fiş",
+      "KDV"
+    ],
+    "enemy_hp": 34,
+    "kick_damage": 12,
+    "nonlethal": false,
+    "damage": 4,
+    "bullet_speed": 66,
+    "spawn_interval": 0.7,
+    "knife_chance": 0.3,
+    "ball_chance": 0.0,
+    "invulnerable": 1.0,
+    "spare_needs": {
+      "either": 2
+    },
+    "reward": {
+      "xp": 25,
+      "coins": 30
+    }
+  },
+  "tax2": {
+    "actor": "taxboss",
+    "flavor": [
+      "Baş vergici mührünü havaya kaldırdı. Mühür ağır.",
+      "“Ethem’in borcu faiziyle üç deve, iki at, bir tava.”",
+      "Baş vergici hesap makinesini salladı. Pili bitmiş."
+    ],
+    "name": "Baş vergici",
+    "words": [
+      "ceza",
+      "faiz",
+      "stopaj",
+      "haciz"
+    ],
+    "enemy_hp": 48,
+    "kick_damage": 12,
+    "nonlethal": false,
+    "damage": 5,
+    "bullet_speed": 70,
+    "spawn_interval": 0.65,
+    "knife_chance": 0.3,
+    "ball_chance": 0.0,
+    "invulnerable": 1.0,
+    "spare_needs": {
+      "either": 3
+    },
+    "reward": {
+      "xp": 35,
+      "coins": 40
+    }
+  },
+  "suleyman_final": {
+    "actor": "suleyman",
+    "flavor": [
+      "Süleyman bu sefer Han için oynuyor. Raketi yaldızlı.",
+      "Süleyman: “Kortta yenemezsin. Ama burası kort değil.”",
+      "Süleyman top sektiriyor. Ritim tutuyor."
+    ],
+    "name": "Süleyman",
+    "words": [
+      "ace",
+      "smaç",
+      "out"
+    ],
+    "enemy_hp": 40,
+    "kick_damage": 14,
+    "nonlethal": false,
+    "damage": 4,
+    "bullet_speed": 72,
+    "spawn_interval": 0.55,
+    "knife_chance": 0.0,
+    "ball_chance": 0.7,
+    "invulnerable": 1.0,
+    "spare_needs": {
+      "either": 2
+    },
+    "reward": {
+      "xp": 40,
+      "coins": 20
+    }
+  },
+  "giray": {
+    "actor": "giray",
+    "flavor": [
+      "Giray Han bir piyon sürdü. Piyon sana doğru geliyor.",
+      "Giray Han: “Rövanş istedim, kahraman geldi.”",
+      "Süleyman tribünden top atıyor. Han alkışlıyor."
+    ],
+    "name": "Giray Han",
+    "words": [
+      "şah",
+      "mat",
+      "rövanş",
+      "piyon",
+      "fil"
+    ],
+    "enemy_hp": 80,
+    "kick_damage": 14,
+    "nonlethal": false,
+    "damage": 5,
+    "bullet_speed": 74,
+    "spawn_interval": 0.6,
+    "knife_chance": 0.0,
+    "ball_chance": 0.25,
+    "invulnerable": 1.0,
+    "spare_needs": {
+      "talk": 2
+    },
+    "reward": {
+      "xp": 50,
+      "coins": 0
+    },
+    "foes": [
+      "suleyman"
+    ],
+    "allies": [
+      {
+        "if": "practice",
+        "actor": "ekojan",
+        "set": {
+          "ball_chance": 0.05
+        },
+        "line": "Ekojan tenis toplarını omzuyla karşılıyor. Omuz kazandı."
+      },
+      {
+        "if": "ethem_joined",
+        "actor": "ethem",
+        "set": {
+          "spawn_interval": 0.75
+        },
+        "line": "Ethem Han’a vergi borcu soruyor. Han şaşkın."
+      }
+    ]
+  },
+  "giray_hard": {
+    "actor": "giray",
+    "flavor": [
+      "Giray Han tahtayı ters çevirdi. Taşlar uçuşuyor.",
+      "Giray Han: “Sözle beni de mi ikna edeceksin? Dene bakalım!”",
+      "Han’ın sabrı tükeniyor, ama dinliyor."
+    ],
+    "name": "Giray Han",
+    "words": [
+      "şah",
+      "mat",
+      "rövanş",
+      "piyon",
+      "fil"
+    ],
+    "enemy_hp": 120,
+    "kick_damage": 14,
+    "nonlethal": false,
+    "damage": 6,
+    "bullet_speed": 80,
+    "spawn_interval": 0.5,
+    "knife_chance": 0.0,
+    "ball_chance": 0.35,
+    "invulnerable": 1.0,
+    "spare_needs": {
+      "talk": 4
+    },
+    "reward": {
+      "xp": 60,
+      "coins": 0
+    },
+    "foes": [
+      "suleyman"
+    ],
+    "allies": [
+      {
+        "if": "practice",
+        "actor": "ekojan",
+        "set": {
+          "ball_chance": 0.05
+        },
+        "line": "Ekojan tenis toplarını omzuyla karşılıyor. Omuz kazandı."
+      },
+      {
+        "if": "ethem_joined",
+        "actor": "ethem",
+        "set": {
+          "spawn_interval": 0.62
+        },
+        "line": "Ethem Han’a vergi borcu soruyor. Han şaşkın."
+      }
+    ]
+  }
+}

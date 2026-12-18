@@ -1,0 +1,22 @@
+{
+  "etli_ekmek": {
+    "name": "etli ekmek",
+    "heal": 12,
+    "price": 15
+  },
+  "sirab": {
+    "name": "şirab",
+    "heal": 6,
+    "price": 8
+  },
+  "cig_borek": {
+    "name": "çiğ börek",
+    "heal": 18,
+    "price": 20
+  },
+  "ayran": {
+    "name": "ayran",
+    "heal": 9,
+    "price": 10
+  }
+}
