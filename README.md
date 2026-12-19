@@ -6,6 +6,7 @@ Godot 4.8 (GDScript). The whole story is in `game/data/*.json`; the engine is in
 - Players: unzip `dist/Akatekin-<system>.zip` and double-click. macOS: first launch right-click → Open (the app is not notarized).
 - Developers: `godot --path game` (or open `game/project.godot` in Godot).
 - iPhone/iPad/Android: put the contents of `dist/Akatekin-Web.zip` on any https host (itch.io as an HTML game, GitHub Pages, Netlify) and open the link in Safari. Share → "Add to Home Screen" makes it full screen like an app and keeps the save safe (Safari may clear site data after 7 days without a visit otherwise).
+- GitHub Pages: `.github/workflows/pages.yml` tests, builds and publishes the web version on every push to `main`. One-time setup: repo Settings → Pages → Source: "GitHub Actions". The site is public to anyone with the link.
 - Touch: on-screen stick (walk, move menu cursor), Z and X buttons, C in a fight once the cheat is unlocked; tapping the picture moves dialog on. Landscape puts the controls at the sides, portrait below the game. They appear at the first touch (`scripts/touch.gd`).
 - Controls: arrows/WASD move, Z/Enter talk/confirm, X/Esc bag/cancel, C cheat code in a fight (after Halil Efe's 10th talk).
 
