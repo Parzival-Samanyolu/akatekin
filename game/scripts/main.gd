@@ -4,6 +4,7 @@ extends "res://scripts/pixels.gd"
 const HEART = ["0110110", "1111111", "1111111", "0111110", "0011100", "0001000"]
 
 const PixelFont := preload("res://scripts/pixelfont.gd")
+const Touch := preload("res://scripts/touch.gd")
 
 var pf := PixelFont.new()
 
@@ -11,6 +12,12 @@ var pf := PixelFont.new()
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color("141323"))
 	_edit.modulate.a = 0.0
+	var layer := CanvasLayer.new()
+	layer.layer = 10
+	var pad := Touch.new()
+	pad.game = self
+	layer.add_child(pad)
+	add_child(layer)
 
 
 # size 16 and up draws the font at 2x, everything else at 1x.
@@ -48,7 +55,7 @@ func _draw() -> void:
 			draw_menu()
 		elif mode == "code":
 			frame(Rect2(70, 70, 180, 54), INK, GOLD)
-			text("Kodu yaz, Enter ile onayla. Esc: vazgeç", Vector2(76, 81), 7, GOLD, 168)
+			text("Kodu yaz ve onayla. X: vazgeç" if touch else "Kodu yaz, Enter ile onayla. Esc: vazgeç", Vector2(76, 81), 7, GOLD, 168)
 			frame(Rect2(78, 103, 164, 14), Color("0b0a14"), PAPER)
 			text(typed + ("_" if int(clock * 3) % 2 == 0 else ""), Vector2(82, 113), 8, PAPER)
 	if notice != "":
@@ -68,7 +75,7 @@ func draw_title() -> void:
 	for i in choices.size():
 		var c := GOLD if i == cursor else PAPER
 		text(("▶ " if i == cursor else "") + choices[i], Vector2(0, 156 + i * 10), 8, c, 320, HORIZONTAL_ALIGNMENT_CENTER)
-	text("Yön/WASD: yürü  Z/Enter: seç  X/Esc: çanta", Vector2(0, 176), 6, Color(PAPER, .7), 320, HORIZONTAL_ALIGNMENT_CENTER)
+	text("Sol çubuk: yürü  Z: seç  X: çanta" if touch else "Yön/WASD: yürü  Z/Enter: seç  X/Esc: çanta", Vector2(0, 176), 6, Color(PAPER, .7), 320, HORIZONTAL_ALIGNMENT_CENTER)
 
 
 # Title logo: small "ŞEYHÜL ŞAH" over a big outlined "AKATEKİN" between two save stars.

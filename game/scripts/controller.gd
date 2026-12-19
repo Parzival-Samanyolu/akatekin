@@ -48,6 +48,8 @@ var ending := ""
 var fight_cfg: Dictionary = {}
 var allies: Array = []
 var save_path := "user://slot.json"
+var touch := false
+var touch_dir := Vector2.ZERO
 
 var _edit: LineEdit
 var _queue: Array = []
@@ -207,7 +209,7 @@ func _process(delta: float) -> void:
 func _held_direction() -> Vector2:
 	var x := int(_held(KEY_D, KEY_RIGHT)) - int(_held(KEY_A, KEY_LEFT))
 	var y := int(_held(KEY_S, KEY_DOWN)) - int(_held(KEY_W, KEY_UP))
-	return Vector2(x, y)
+	return Vector2(x, y) if x != 0 or y != 0 else touch_dir
 
 
 func _held(wasd: Key, arrow: Key) -> bool:

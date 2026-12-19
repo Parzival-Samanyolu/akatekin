@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Exports Akatekin for macOS, Windows and Linux into dist/*.zip.
-# Usage: ./package.sh [macos|windows|linux ...]   (default: all)
+# Exports Akatekin for macOS, Windows, Linux and the web (iPhone/iPad/Android browsers) into dist/*.zip.
+# Usage: ./package.sh [macos|windows|linux|web ...]   (default: all)
 # Env: GODOT=/path/to/godot  (default: godot on PATH, else /Applications/Godot.app)
 set -euo pipefail
 
@@ -36,7 +36,7 @@ esac
 [ -d "$TEMPLATE_DIR" ] || { echo "Export templates missing: $TEMPLATE_DIR" >&2; exit 1; }
 
 TARGETS=("$@")
-[ ${#TARGETS[@]} -gt 0 ] || TARGETS=(macos windows linux)
+[ ${#TARGETS[@]} -gt 0 ] || TARGETS=(macos windows linux web)
 
 mkdir -p "$DIST"
 WORK="$(mktemp -d "${TMPDIR:-/tmp}/akatekin-pack.XXXXXX")"
@@ -74,12 +74,23 @@ pack_dir() {
   replace "$WORK/Akatekin-$name.zip" "$DIST/Akatekin-$name.zip"
 }
 
+# Web: a folder to upload to any https host (itch.io, GitHub Pages, Netlify). Single-threaded, so no special headers.
+pack_web() {
+  mkdir -p "$WORK/web/Akatekin-Web"
+  export_preset "Web" "$WORK/web/Akatekin-Web/index.html"
+  (cd "$WORK/web/Akatekin-Web" && zip -q -X -r "$WORK/Akatekin-Web.zip" .)
+  replace "$WORK/Akatekin-Web.zip" "$DIST/Akatekin-Web.zip"
+  rm -rf "$DIST/web"
+  cp -R "$WORK/web/Akatekin-Web" "$DIST/web"
+}
+
 for target in "${TARGETS[@]}"; do
   case "$target" in
     macos) pack_macos ;;
     windows) pack_dir "Windows" "Windows" "Akatekin.exe" ;;
     linux) pack_dir "Linux" "Linux" "Akatekin.x86_64" ;;
-    *) echo "Unknown target: $target (use macos, windows, linux)" >&2; exit 1 ;;
+    web) pack_web ;;
+    *) echo "Unknown target: $target (use macos, windows, linux, web)" >&2; exit 1 ;;
   esac
 done
 

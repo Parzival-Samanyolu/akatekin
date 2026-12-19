@@ -11,8 +11,13 @@ Godot 4.8 game for Murad's class. The original brief is in `game-prompt.md`, the
 - Logo: drawn on the title screen (`logo()` in `main.gd`). The app icon is `game/icon.png`, drawn by `tools/make_icon.gd` and used by the project and the macOS/Windows exports. The Godot boot logo is off.
 - Screenshots are headless: with `raster` set, `pixels.gd`/`pixelfont.gd` paint into an Image, and `tests/shots.gd` writes `.superpowers/shots/*.png` without opening a window. Imported `art/*.png` sprites are skipped in this mode (none exist yet).
 
+## Phones (2026-12-19)
+- Web export (preset "Web", single-threaded so it needs no special server headers, PWA on) plays in iPhone Safari. `./package.sh web` → `dist/Akatekin-Web.zip` and `dist/web/`.
+- `scripts/touch.gd`: on-screen stick + Z/X (+C) buttons; turns on at the first touch and switches the window to expand/fractional scaling so the game fills the phone. Tested in emulated iPhone 13 (Chromium), portrait and landscape; not yet on a real iPhone. Hosting is not set up.
+- The cheat-code box uses Godot's experimental web virtual keyboard; untested on iOS.
+
 ## Verify
-From `game/`, each with a timeout (a parse error hangs the runner): `godot --headless --script ../tests/{font,fight,state,route,chapters}.gd`. All five pass. `tests/chapters.gd` plays every later chapter, all three endings and the default ending, and checks every data reference.
+From `game/`, each with a timeout (a parse error hangs the runner): `godot --headless --script ../tests/{font,fight,state,route,chapters,touch}.gd`. All six pass. `tests/chapters.gd` plays every later chapter, all three endings and the default ending, and checks every data reference.
 
 ## Build
 `./package.sh` → `dist/Akatekin-{macOS,Windows,Linux}.zip` (rebuilt 2026-12-18 with everything above). The Mac app is installed at `/Applications/Akatekin.app` and runs headless without errors (`--headless --quit-after 120`). Windows and Linux builds have never been run. `dist/Akatekin.app` is an old leftover folder and is not part of the build.

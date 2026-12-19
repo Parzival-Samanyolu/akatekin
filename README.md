@@ -5,6 +5,8 @@ Godot 4.8 (GDScript). The whole story is in `game/data/*.json`; the engine is in
 ## Play / run
 - Players: unzip `dist/Akatekin-<system>.zip` and double-click. macOS: first launch right-click → Open (the app is not notarized).
 - Developers: `godot --path game` (or open `game/project.godot` in Godot).
+- iPhone/iPad/Android: put the contents of `dist/Akatekin-Web.zip` on any https host (itch.io as an HTML game, GitHub Pages, Netlify) and open the link in Safari. Share → "Add to Home Screen" makes it full screen like an app and keeps the save safe (Safari may clear site data after 7 days without a visit otherwise).
+- Touch: on-screen stick (walk, move menu cursor), Z and X buttons, C in a fight once the cheat is unlocked; tapping the picture moves dialog on. Landscape puts the controls at the sides, portrait below the game. They appear at the first touch (`scripts/touch.gd`).
 - Controls: arrows/WASD move, Z/Enter talk/confirm, X/Esc bag/cancel, C cheat code in a fight (after Halil Efe's 10th talk).
 
 ## Test and build
@@ -14,10 +16,11 @@ godot --headless --script ../tests/fight.gd
 godot --headless --script ../tests/state.gd
 godot --headless --script ../tests/route.gd
 godot --headless --script ../tests/chapters.gd   # later chapters, all endings, data references
+godot --headless --script ../tests/touch.gd      # on-screen controls
 godot --headless --script ../tests/font.gd       # every character has a glyph, every line fits its box
 godot --headless --script ../tests/shots.gd      # screenshots to .superpowers/shots (no window)
 godot --headless --script ../tools/make_icon.gd  # redraws game/icon.png
-cd .. && ./package.sh                # dist/Akatekin-macOS.zip, -Windows.zip, -Linux.zip
+cd .. && ./package.sh                # dist/Akatekin-macOS.zip, -Windows.zip, -Linux.zip, -Web.zip (+ dist/web/)
 ```
 Needs Godot 4.8 and its export templates (Editor → Manage Export Templates).
 
