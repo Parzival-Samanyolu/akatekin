@@ -101,14 +101,35 @@ func check_data() -> void:
 			check(d.has(ch.locked), where + " locked text")
 		if ch.has("requires"):
 			var r: String = ch.requires
-			check(c.encounters.has(r) or r in ["practice"], where + " requires a fight flag")
+			var puzzle_flags := ["practice"]
+			for q in c.puzzles.get("quizzes", {}):
+				puzzle_flags.append("quiz_" + q)
+			for pz in c.puzzles.get("prune", {}).values():
+				puzzle_flags.append(pz.get("sets", ""))
+			check(c.encounters.has(r) or r in puzzle_flags, where + " requires a fight or puzzle flag")
+		if ch.has("quiz"):
+			check(c.puzzles.quizzes.has(ch.quiz), where + " quiz")
+		if ch.has("prune"):
+			check(c.puzzles.prune.has(ch.prune), where + " prune")
+		if ch.has("prelude"):
+			check(d.has(ch.prelude), where + " prelude lines")
 		for flag in ch.get("react", {}):
 			check(d.has(ch.react[flag]), where + " react " + flag)
 	for e in c.endings_data.endings:
 		check(d.has("final_" + e.id) and d.has("ending_" + e.id), "ending lines " + e.id)
 		check(e.fight == "" or c.encounters.has(e.fight), "ending fight " + e.id)
 	check(c.ending_info(c.endings_data.default).size() > 0, "default ending exists")
+	for q in c.puzzles.quizzes.values():
+		for k in [q.get("intro", "")] + q.questions.map(func(x): return x.get("teach", "")):
+			check(k == "" or d.has(k), "quiz lines " + k)
+		for x in q.questions:
+			check(int(x.answer) >= 0 and int(x.answer) < x.options.size(), "quiz answer in range " + x.q)
+	for pz in c.puzzles.prune.values():
+		check(d.has(pz.won) and d.has(pz.lost) and pz.locks.size() > 0, "prune lines and branches")
 	for enc in c.encounters:
+		var cfg: Dictionary = c.encounters[enc]
+		for pair in cfg.get("actions", []):
+			check(pair[0] in ["kick", "talk", "spare", "food"] or cfg.get("acts", {}).has(pair[0]), enc + " act " + pair[0])
 		for a in c.encounters[enc].get("allies", []):
 			check(c.characters.has(a.actor) or a.actor in ["ekojan", "ethem"], "ally " + a.actor)
 
@@ -173,8 +194,21 @@ func _init() -> void:
 	fight("debater1")
 	fight("debater2")
 	var p: int = c.s.persuasion
-	fight("zehra")
-	check(c.s.flags.get("zehra_spared", false) and c.s.persuasion >= p + 3, "zehra needs three talks")
+	go("zehra")
+	c.press("accept")
+	read_dialog()
+	check(c.mode == "fight" and c.fight_cfg.has("acts"), "zehra is a Model UN session")
+	c.advance(7.0)
+	check(c.choices == ["Söz al", "Önerge", "Kaynak", "Oyla"], "zehra act labels")
+	pick("Oyla")
+	check(c.mode == "fight" and c.notice == c.dialogue.zehra, "vote needs all three acts")
+	for label in ["Söz al", "Söz al", "Önerge", "Kaynak"]:
+		c.advance(7.0)
+		pick(label)
+	check(c.fight.reply == c.encounters.zehra.acts.source.line, "act reply shown")
+	c.advance(7.0)
+	pick("Oyla")
+	check(c.mode == "world" and c.s.flags.get("zehra_spared", false) and c.s.persuasion >= p + 4, "zehra won over with points and motions")
 	var z := talk("zehra")
 	check(c.mode == "world" and z[0] == ["zehra", c.dialogue.zehra_after[0]], "zehra talks, no fight, no help")
 	check(not c.s.flags.has("zehra_joined"), "zehra never joins")
@@ -205,10 +239,14 @@ func _init() -> void:
 	c.s.nationalism = 0
 	c.s.persuasion = 0
 	c.s.peace = 9
+	check(not c.visible_ids().has("sarp"), "sarp hidden before the attack")
 	go("giray")
 	c.press("accept")
 	var lines := read_dialog()
-	check(lines[0][0] == "giray" and lines[2][0] == "murad", "final speakers")
+	var n_pre: int = c.dialogue.sarp_attack.size()
+	check(lines[1][0] == "sarp" and lines[2][0] == "suleyman" and lines[4][0] == "giray", "sarp attacks, suleyman saves the han")
+	check(lines[n_pre][0] == "giray" and lines[n_pre + 2][0] == "murad", "final speakers")
+	check(c.visible_ids().has("sarp") and c.s.flags.get("seen_sarp_attack", false), "sarp stays in the palace")
 	check(c.mode == "fight" and c.encounter == "giray", "peaceful → giray fight")
 	check(c.allies.has("ekojan") and c.allies.has("ethem") and c.fight_cfg.spawn_interval == 0.75 and c.fight_cfg.ball_chance == 0.05, "allies change the fight")
 	check(c.fight_cfg.flavor.size() == c.encounters.giray.flavor.size() + 2, "ally lines added")

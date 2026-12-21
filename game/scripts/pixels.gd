@@ -5,7 +5,8 @@ const PAPER = Color('fff0cb')
 const GOLD = Color('ffcb61')
 const MINT = Color('7bdfbd')
 const ROSE = Color('ff8272')
-const COATS = {"kekoreis":"7c2235","debater":"3e7a8c","zehra":"8a4fa0","taxman":"6a5a3a","taxboss":"4a3a2a","suleyman":"e8e4da","giray":"8c1f2f","ethem":"5f7a3a","murad":"3f5f8f","hero":"323449","mayor":"ded0b6","ekojan":"879a5e","rodin":"4c769c","talker":"e5cf99","keko":"ab3c54","halil":"594c89","bilge":"399c91","mehmet":"ba8730"}
+const COATS = {"kekoreis":"7c2235","debater":"3e7a8c","zehra":"8a4fa0","taxman":"6a5a3a","taxboss":"4a3a2a","suleyman":"e8e4da","giray":"8c1f2f","ethem":"5f7a3a","murad":"3f5f8f","hero":"323449","mayor":"ded0b6","ekojan":"879a5e","rodin":"4c769c","talker":"e5cf99","keko":"ab3c54","halil":"594c89","bilge":"399c91","mehmet":"ba8730","asko":"5a2a8a","gorkem":"6b5b3e","cinar":"3f7a4a","omer":"2f4fa8","aras":"8a5a2a","sarp":"262433","yavuz":"4a6fa5"}
+const KUMRAL = Color('a8764a')
 
 # When raster is set, everything is painted into that Image instead of the canvas (headless screenshots).
 var raster: Image
@@ -42,6 +43,44 @@ func star(x,y):
 			box(x-w,y+i*side,w*2+1,1,GOLD)
 	box(x-1,y-1,3,3,PAPER)
 
+# Yavuz, asleep wherever he is. Nobody wakes him.
+func sleeper():
+	var skin=Color('f6ad79')
+	box(-13,-7,24,7,INK)
+	box(-12,-6,20,5,'4a6fa5')
+	box(-12,-6,20,1,'6b8fc5')
+	box(7,-10,9,9,INK)
+	box(8,-9,7,7,skin)
+	box(8,-10,7,3,'40304a')
+	box(10,-5,2,1,INK)
+	for i in 3:
+		var y=-14-i*6-int(clock*4+i)%3
+		var x=14+i*4
+		box(x,y,3,1,PAPER)
+		box(x+1,y+1,1,1,PAPER)
+		box(x,y+2,3,1,PAPER)
+
+# Çınar as a tree: a trunk and a big curly light brown (kumral) crown. scale 2.5 on the pruning screen.
+const CURLS = [[0,-44],[-12,-40],[12,-40],[-20,-30],[20,-30],[-8,-30],[8,-30],[-16,-20],[16,-20],[0,-22],[-6,-50],[6,-50]]
+func curly_tree(_k):
+	box(-4,-22,8,22,'5b3a26')
+	box(-3,-22,2,22,'7a5236')
+	box(-2,-14,1,1,INK)
+	box(1,-14,1,1,INK)
+	for c in CURLS: curl(c[0],c[1],1)
+
+# One curly lock of hair: a round blob with a little spiral.
+func curl(x,y,k):
+	var dark=KUMRAL.darkened(0.35)
+	box(x-4*k,y-5*k,8*k,10*k,INK)
+	box(x-5*k,y-4*k,10*k,8*k,INK)
+	box(x-3*k,y-4*k,6*k,8*k,KUMRAL)
+	box(x-4*k,y-3*k,8*k,6*k,KUMRAL)
+	box(x-3*k,y-3*k,3*k,2*k,KUMRAL.lightened(0.25))
+	box(x-1*k,y-1*k,3*k,1*k,dark)
+	box(x+1*k,y-1*k,1*k,3*k,dark)
+	box(x-2*k,y+1*k,4*k,1*k,dark)
+
 func actor(id:String, feet:Vector2, zoom=1, direction=Vector2.DOWN, stride=0, bow=false):
 	xform(feet.round(),Vector2(zoom,zoom * (0.62 if bow else 1.0)))
 	box(-8,-2,16,3,'40203770')
@@ -54,6 +93,13 @@ func actor(id:String, feet:Vector2, zoom=1, direction=Vector2.DOWN, stride=0, bo
 		box(6,-17,1,1,PAPER)
 	elif id=='none':
 		pass
+	elif id=='yavuz':
+		sleeper()
+	elif id=='cinartree':
+		curly_tree(1.0)
+	elif id=='aras':
+		xform(feet.round(),Vector2(zoom*0.75,zoom*0.75))
+		person(id,direction,stride)
 	elif id=='stone':
 		box(-6,-13,12,13,'3c3a4a')
 		box(-5,-14,10,14,'8a8796')
@@ -160,14 +206,50 @@ func person(id,dir,walk):
 		box(f+2,-20,1,1,'874454')
 	if id=='rodin':
 		box(-8,-14,16,10,INK)
-		box(-7,-13,14,7,'738495')
-		box(-1,-11,3,2,PAPER)
+		box(-7,-13,14,7,'26262b')
+		box(-6,-12,3,1,'9aa3a8')
+		box(3,-8,2,2,'e2231a')
 	if id=='keko' or id=='kekoreis': box(-8,-27,16,2,'e65a47' if id=='keko' else GOLD)
 	if id=='suleyman':
 		box(w-1,-25,5,7,INK)
 		box(w,-24,3,5,'d7f05a')
 		box(w+1,-19,1,6,'7a3e32')
 	if id=='bilge': box(-2,-15,4,2,PAPER)
+	if id=='asko':
+		for i in 7: box(-7+i,-29-i*2,14-2*i,2,'3b1d63')
+		box(-8,-29,16,2,'3b1d63')
+		box(-1,-38,2,2,GOLD)
+		box(9,-24,1,24,'7a3e32')
+		box(8,-27,3,3,MINT)
+	if id=='gorkem':
+		if not back:
+			for side in [-1,1]: box(f+side*3-2,-23,5,3,INK)
+			box(f-1,-22,2,1,INK)
+		box(9,-22,1,14,'d9dfe8')
+	if id=='cinar':
+		box(-8,-31,16,5,KUMRAL)
+		for side in [-1,1]:
+			box(side*7-2,-28,4,14,KUMRAL)
+			box(side*8-1,-17,3,3,KUMRAL)
+		for i in 4: box(-7+i*4,-33,3,3,KUMRAL.lightened(0.2))
+	if id=='omer':
+		box(-4,-33,8,3,'d62839')
+		box(-1,-32,2,1,PAPER)
+		box(-w+1,-11,w*2-2,3,'f1c84b')
+		box(7,-14,4,4,'d62839')
+		box(8,-16,1,2,'3f7a4a')
+	if id=='aras':
+		for i in 5: box(-6+i,-30-i*2,12-2*i,2,'c0392b')
+		if not back:
+			box(f-4,-20,9,4,'e8e4da')
+			box(f-3,-16,7,1,'e8e4da')
+	if id=='sarp':
+		box(-7,-32,14,7,'262433')
+		box(-7,-26,2,8,'262433')
+		box(5,-26,2,8,'262433')
+		if not back: box(f-5,-21,10,3,'262433')
+		box(8,-17,1,7,'d9dfe8')
+		box(7,-11,3,2,'7a3e32')
 
 func pine(x,y,h):
 	box(x-2,y-h,4,h,'402941')
@@ -250,6 +332,16 @@ func landscape(theme):
 		box(126,78,68,9,'af6749')
 	elif theme=='bazaar':
 		bazaar()
+	elif theme=='math':
+		for k in 2:
+			var x=48+k*232
+			box(x-22,44,44,40,'7a4a3a')
+			box(x-20,46,40,36,'f3d9a4')
+			for i in 3: box(x-14+i*10,52,6,8,'5a3040')
+		box(190,36,84,46,'5b3a26')
+		box(193,39,78,38,'2f5d4a')
+		box(193,77,78,3,'7a5236')
+		for i in 3: box(110+i*28,128,18,4,'7a4a3a')
 	elif theme=='meadow':
 		for i in 90:
 			var x=i*53%320
@@ -264,13 +356,16 @@ func landscape(theme):
 		for x in [3,22,39,286,312]: pine(x,88+x%8,65+x%9)
 		if theme=='road':
 			for i in 9: pine(i*31+44,79,42+i*i%21)
-		if theme=='forest':
+		if theme in ['forest','cabin']:
 			box(0,0,320,82,'1c2b2e')
 			for i in 12: pine(i*27+8,70,50+i*i%17)
 			for i in 11: pine(i*29+60-(0 if i>0 else 0),86,48+i*i%13)
 			box(0,0,320,180,'10203a40')
-			box(26,84,18,6,'52805a')
-			box(40,93,3,3,'d7f05a')
+			if theme=='cabin':
+				cottage(160)
+			else:
+				box(26,84,18,6,'52805a')
+				box(40,93,3,3,'d7f05a')
 			for i in 6: box(i*53+30,150-i*7%20,3,2,ROSE)
 	for x in [0,317]: pine(x,174,49)
 

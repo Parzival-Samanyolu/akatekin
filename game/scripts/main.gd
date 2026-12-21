@@ -34,6 +34,8 @@ func frame(r: Rect2, fill := INK, edge := PAPER) -> void:
 func _draw() -> void:
 	if mode == "title":
 		draw_title()
+	elif mode == "prune":
+		draw_prune()
 	elif mode == "end":
 		draw_end()
 	else:
@@ -44,6 +46,8 @@ func _draw() -> void:
 			draw_hud()
 		if mode == "dialog":
 			draw_dialog()
+		elif mode == "quiz":
+			draw_quiz()
 		elif mode in ["shop", "bag"]:
 			draw_menu()
 		elif mode == "code":
@@ -108,7 +112,7 @@ func draw_end() -> void:
 func art_of(id: String) -> String:
 	if id in ["hero", "mehmet", "keko", "talker", "ekojan", "murad"]:
 		return id
-	var c: Dictionary = characters.get(id, {})
+	var c: Dictionary = resolved(id)
 	return c.get("art", "exit" if c.get("role", "") == "exit" else id)
 
 
@@ -117,11 +121,16 @@ func name_of(id: String) -> String:
 		return "Mehmet Şen"
 	if id == "hero":
 		return "Şeyhül Şah"
-	return characters.get(id, {}).get("name", "")
+	return resolved(id).get("name", "")
 
 
 func draw_world() -> void:
-	landscape(levels.get(s.map, {}).get("theme", "coast"))
+	var theme: String = levels.get(s.map, {}).get("theme", "coast")
+	landscape(theme)
+	if theme == "math":
+		text("6 × 7 = ?", Vector2(198, 52), 7, PAPER)
+		text("x + 5 = 12", Vector2(198, 63), 7, PAPER)
+		text("2 + 3 × 4", Vector2(198, 74), 7, Color(PAPER, .7))
 	var list := [[pos.y, "hero"]]
 	for id in visible_ids():
 		list.append([float(characters[id].at[1]), id])
@@ -196,9 +205,13 @@ func draw_fight() -> void:
 		text("Kaç!" + ("   C: kod" if s.cheat else ""), Vector2(60, 144), 7, PAPER)
 	elif fight.phase == "choose":
 		var flavor: Array = enc.get("flavor", [])
-		if not flavor.is_empty() and mode != "code":
+		if fight.reply != "" and mode != "code":
+			text(fight.reply, Vector2(66, 72), 7, MINT, 188, HORIZONTAL_ALIGNMENT_CENTER)
+		elif not flavor.is_empty() and mode != "code":
 			text(flavor[(fight.rounds - 1) % flavor.size()], Vector2(66, 72), 7, PAPER, 188, HORIZONTAL_ALIGNMENT_CENTER)
-		text(dialogue.get(encounter, ""), Vector2(60, 120), 7, Color(PAPER, .6), 200, HORIZONTAL_ALIGNMENT_CENTER)
+		var hint: String = dialogue.get(encounter, "")
+		var hint_y := 120.0 if pf.wrap_lines(hint, 200).size() < 2 else 112.0
+		text(hint, Vector2(60, hint_y), 7, Color(PAPER, .6), 200, HORIZONTAL_ALIGNMENT_CENTER)
 		for i in choices.size():
 			var r := Rect2(60 + i * 51, 136, 47, 13)
 			var on := i == cursor and mode == "fight"
@@ -217,7 +230,12 @@ func draw_dialog() -> void:
 	if speaker != "" and speaker != "bow":
 		box(10, 123, 42, 47, "53314b")
 		var art := art_of(speaker)
-		actor(art, Vector2(31, 187 if not art in ["star", "sign", "door", "exit", "stone"] else 160), 2, Vector2.UP if speaker == "halil" else Vector2.DOWN)
+		if art == "cinartree":
+			actor(art, Vector2(31, 174), 1)
+		elif art == "yavuz":
+			actor(art, Vector2(28, 160), 2)
+		else:
+			actor(art, Vector2(31, 187 if not art in ["star", "sign", "door", "exit", "stone"] else 160), 2, Vector2.UP if speaker == "halil" else Vector2.DOWN)
 		box(52, 118, 263, 57, INK)
 		box(5, 170, 47, 5, INK)
 		box(4, 175, 312, 1, GOLD)
@@ -248,3 +266,52 @@ func draw_menu() -> void:
 	if not shop and _bag_ids.size() > cursor:
 		var item: Dictionary = state.items.get(_bag_ids[cursor], {})
 		text("+%d can" % int(item.get("heal", 0)), r.position + Vector2(0, r.size.y - 3), 6, MINT, r.size.x - 6, HORIZONTAL_ALIGNMENT_RIGHT)
+
+
+func draw_quiz() -> void:
+	var r := Rect2(30, 40, 260, 40 + choices.size() * 13)
+	frame(r, INK, GOLD)
+	text(question, r.position + Vector2(8, 13), 8, GOLD, r.size.x - 16)
+	for i in choices.size():
+		var on := i == cursor
+		text(("▶ " if on else "  ") + String(choices[i]), r.position + Vector2(14, 30 + i * 13), 8, GOLD if on else PAPER)
+	text("Yön: seç  Z: cevapla  X: vazgeç", Vector2(r.position.x, r.end.y - 4), 6, Color(PAPER, .6), r.size.x, HORIZONTAL_ALIGNMENT_CENTER)
+
+
+# Big Çınar tree: every curl is a branch to cut with the scissors.
+func draw_prune() -> void:
+	landscape("math")
+	box(0, 0, 320, 180, "14132399")
+	xform(Vector2(160, 150), Vector2(2, 2))
+	box(-5, -28, 10, 28, "5b3a26")
+	box(-4, -28, 3, 28, "7a5236")
+	box(-3, -18, 2, 2, INK)
+	box(2, -18, 2, 2, INK)
+	box(-1, -12, 3, 1, "874454")
+	xform()
+	for i in prune.locks.size():
+		if not prune.locks[i].cut:
+			branch(Vector2(160, 96), prune.lock_pos(i))
+	for i in prune.locks.size():
+		if not prune.locks[i].cut:
+			var p := prune.lock_pos(i)
+			curl(p.x, p.y, 1.5)
+	var c := prune.cursor.round()
+	for side in [-1, 1]:
+		box(c.x + side * 3 - 2, c.y + 2, 4, 4, INK)
+		box(c.x + side * 3 - 1, c.y + 3, 2, 2, ROSE)
+		box(c.x - 1 + side, c.y - 8, 1, 10, "d9dfe8")
+	box(c.x - 1, c.y, 2, 1, INK)
+	box(0, 0, 320, 12, "19172add")
+	text("Çınar’ın saçlarını buda!", Vector2(4, 9), 7, GOLD)
+	text("KALAN %d" % prune.left(), Vector2(0, 9), 6, PAPER, 316, HORIZONTAL_ALIGNMENT_RIGHT)
+	box(10, 160, 300, 3, INK)
+	box(10, 160, 300.0 * prune.time_left / maxf(prune.limit, 0.1), 3, GOLD)
+	text("Yön: makas  Z: kes  X: vazgeç", Vector2(0, 174), 6, Color(PAPER, .7), 320, HORIZONTAL_ALIGNMENT_CENTER)
+
+
+func branch(a: Vector2, b: Vector2) -> void:
+	var n := int(a.distance_to(b) / 2.0)
+	for i in n:
+		var p := a.lerp(b, float(i) / maxf(n, 1))
+		box(p.x - 1, p.y - 1, 3, 3, "5b3a26")

@@ -6,6 +6,7 @@ signal event(kind: String, data: Dictionary)
 
 const State := preload("res://scripts/state.gd")
 const Fight := preload("res://scripts/fight.gd")
+const Prune := preload("res://scripts/prune.gd")
 
 const DATA_DIR := "res://data/"
 const SPEED := 60.0
@@ -27,6 +28,7 @@ var levels: Dictionary = {}
 var characters: Dictionary = {}
 var dialogue: Dictionary = {}
 var encounters: Dictionary = {}
+var puzzles: Dictionary = {}
 
 var mode := "title"
 var pos := Vector2(35, 120)
@@ -48,6 +50,10 @@ var ending := ""
 var fight_cfg: Dictionary = {}
 var allies: Array = []
 var save_path := "user://slot.json"
+var prune: Prune
+var prune_id := ""
+var quiz := ""
+var question := ""
 
 var _edit: LineEdit
 var _queue: Array = []
@@ -64,6 +70,10 @@ var _level_at_start := 1
 var _run_saved := false
 var _ending_after := ""
 var endings_data: Dictionary = {}
+var _quiz_step := 0
+var _quiz_owner := ""
+var _quiz_then := Callable()
+var _prune_owner := ""
 
 
 func _init() -> void:
@@ -73,7 +83,9 @@ func _init() -> void:
 	dialogue = _read("dialogue.json")
 	encounters = _read("encounters.json")
 	endings_data = _read("endings.json")
+	puzzles = _read("puzzles.json")
 	fight = Fight.new()
+	prune = Prune.new()
 	_edit = LineEdit.new()
 	_edit.scale = Vector2.ONE / 3.0
 	_edit.position = Vector2(85, 95)
@@ -117,6 +129,8 @@ func visible_ids() -> Array:
 			continue
 		if c.get("once", false) and s.flags.get(c.get("encounter", ""), false):
 			continue
+		if c.has("appears") and not s.flags.get(c.appears, false):
+			continue
 		out.append(id)
 	return out
 
@@ -154,6 +168,12 @@ func advance(delta: float, direction := Vector2.ZERO) -> void:
 				if s.hp < hp:
 					_emit("hurt", {"hp": s.hp})
 			_sync_fight()
+		"prune":
+			prune.tick(delta, direction)
+			if prune.phase == "won":
+				_finish_prune()
+			elif prune.phase == "lost":
+				_fail_prune()
 	queue_redraw()
 
 
@@ -172,6 +192,10 @@ func press(action: String) -> void:
 			_press_shop(action)
 		"bag":
 			_press_bag(action)
+		"quiz":
+			_press_quiz(action)
+		"prune":
+			_press_prune(action)
 		"code":
 			if action == "cancel":
 				_close_code()
@@ -199,7 +223,7 @@ func submit_code(text: String) -> bool:
 
 func _process(delta: float) -> void:
 	var dir := Vector2.ZERO
-	if mode == "world" or mode == "fight":
+	if mode in ["world", "fight", "prune"]:
 		dir = _held_direction()
 	advance(minf(delta, MAX_DELTA), dir)
 
@@ -463,6 +487,19 @@ func _interact() -> void:
 		_emit("locked", {"id": id})
 		return
 	_emit("interact", {"id": id})
+	var qid: String = c.get("quiz", "")
+	if qid != "" and not s.flags.get("quiz_" + qid, false):
+		_start_quiz(id, qid, _act.bind(id, c))
+		return
+	var pre: String = c.get("prelude", "")
+	if pre != "" and not s.flags.get("seen_" + pre, false):
+		s.flags["seen_" + pre] = true
+		_say(_lines(pre), id, _act.bind(id, c))
+		return
+	_act(id, c)
+
+
+func _act(id: String, c: Dictionary) -> void:
 	if c.has("sets"):
 		s.flags[c.sets] = true
 	match c.get("role", ""):
@@ -486,6 +523,8 @@ func _interact() -> void:
 			_open_shop(c)
 		"final":
 			_final(id, c)
+		"prune":
+			_say(_lines(c.get("lines", "")), id, _begin_prune.bind(id, String(c.get("prune", ""))))
 
 
 # A character entry with its "variants" applied: each variant whose "if" flag is set overrides keys.
@@ -621,7 +660,7 @@ func _sync_fight() -> void:
 		"choose":
 			if choices.is_empty():
 				_actions = []
-				for pair in FIGHT_ACTIONS:
+				for pair in fight_cfg.get("actions", FIGHT_ACTIONS):
 					_actions.append(pair[0])
 					choices.append(pair[1])
 				cursor = 0
@@ -755,6 +794,153 @@ func _enter_end(e: String) -> void:
 	ending = e
 	choices = []
 	mode = "end"
+
+
+# ---------------------------------------------------------------- rewards outside fights
+
+func _reward(reward: Dictionary) -> void:
+	var before := state.level()
+	s.xp = int(s.xp) + int(reward.get("xp", 0))
+	s.coins = int(s.coins) + int(reward.get("coins", 0))
+	var gained := state.level() - before
+	if gained > 0:
+		var extra := gained * int(state.progression.get("hp_per_level", 0))
+		s.max_hp += extra
+		s.hp += extra
+		_emit("level_up", {"level": state.level()})
+
+
+# ---------------------------------------------------------------- quiz (puzzles.json "quizzes")
+# A character with "quiz" asks its questions first; each question may have "teach" lines before it.
+# All answered: flag quiz_<id>, optional reward, then the character acts as usual.
+
+func quiz_info() -> Dictionary:
+	return puzzles.get("quizzes", {}).get(quiz, {})
+
+
+func _start_quiz(id: String, qid: String, then: Callable) -> void:
+	quiz = qid
+	_quiz_step = 0
+	_quiz_owner = id
+	_quiz_then = then
+	var intro := _lines(quiz_info().get("intro", ""))
+	if intro.is_empty():
+		_ask()
+	else:
+		_say(intro, id, _ask)
+
+
+func _ask() -> void:
+	var qs: Array = quiz_info().get("questions", [])
+	if _quiz_step >= qs.size():
+		_finish_quiz()
+		return
+	var q: Dictionary = qs[_quiz_step]
+	var teach := _lines(q.get("teach", ""))
+	if teach.is_empty():
+		_show_question()
+	else:
+		_say(teach, _quiz_owner, _show_question)
+
+
+func _show_question() -> void:
+	var q: Dictionary = quiz_info().get("questions", [])[_quiz_step]
+	question = String(q.get("q", ""))
+	choices = q.get("options", []).duplicate()
+	cursor = 0
+	mode = "quiz"
+	_emit("quiz", {"quiz": quiz, "step": _quiz_step})
+
+
+func _press_quiz(action: String) -> void:
+	if _nav(action):
+		return
+	if action == "cancel":
+		_close_quiz()
+		_update_near()
+	elif action == "accept":
+		var q: Dictionary = quiz_info().get("questions", [])[_quiz_step]
+		if cursor == int(q.get("answer", 0)):
+			_emit("right", {"quiz": quiz})
+			toast(_text(quiz_info().get("right", "quiz_right")))
+			_quiz_step += 1
+			mode = "world"
+			_ask()
+		else:
+			_emit("wrong", {"quiz": quiz})
+			toast(_text(quiz_info().get("wrong", "quiz_wrong")))
+
+
+func _finish_quiz() -> void:
+	var then := _quiz_then
+	s.flags["quiz_" + quiz] = true
+	_reward(quiz_info().get("reward", {}))
+	_close_quiz()
+	_emit("quiz_done", {})
+	if then.is_valid():
+		then.call()
+
+
+func _close_quiz() -> void:
+	quiz = ""
+	question = ""
+	choices = []
+	cursor = 0
+	_quiz_then = Callable()
+	mode = "world"
+
+
+# ---------------------------------------------------------------- pruning (puzzles.json "prune")
+
+func prune_info() -> Dictionary:
+	return puzzles.get("prune", {}).get(prune_id, {})
+
+
+func _begin_prune(id: String, pid: String) -> void:
+	if not puzzles.get("prune", {}).has(pid):
+		return
+	prune_id = pid
+	_prune_owner = id
+	prune.start(prune_info())
+	choices = []
+	mode = "prune"
+	_emit("prune_start", {"prune": pid})
+
+
+func _press_prune(action: String) -> void:
+	if action == "accept":
+		_emit("cut" if prune.cut() else "miss", {})
+		if prune.phase == "won":
+			_finish_prune()
+	elif action == "cancel":
+		_end_prune()
+
+
+func _finish_prune() -> void:
+	var info := prune_info()
+	if info.has("sets"):
+		s.flags[info.sets] = true
+	if not s.flags.get("paid_prune_" + prune_id, false):
+		s.flags["paid_prune_" + prune_id] = true
+		_reward(info.get("reward", {}))
+	var owner := _prune_owner
+	var won := _lines(info.get("won", ""))
+	_end_prune()
+	_say(won, owner)
+
+
+func _fail_prune() -> void:
+	var owner := _prune_owner
+	var lost := _lines(prune_info().get("lost", ""))
+	_end_prune()
+	_say(lost, owner)
+
+
+func _end_prune() -> void:
+	prune_id = ""
+	_prune_owner = ""
+	mode = "world"
+	_update_near()
 
 
 # ---------------------------------------------------------------- code entry

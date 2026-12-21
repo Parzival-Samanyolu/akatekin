@@ -27,7 +27,9 @@ func check_sizes() -> void:
 		var lines: Array = d[k] if d[k] is Array else [d[k]]
 		for l in lines:
 			var t := speaker_re.sub(String(l), "").replace("{n}", "300")
-			if k in TOASTS or e.has(k) or k.begins_with("locked"):
+			if e.has(k):
+				fits(t, 200, 2, k + " fight hint")
+			elif k in TOASTS or k.begins_with("locked"):
 				fits(t, 300, 1, k)
 			elif k == "intro":
 				fits(t, 290, 4, k)
@@ -38,6 +40,17 @@ func check_sizes() -> void:
 			fits(l, 188, 3, k + " flavor")
 		for a in e[k].get("allies", []):
 			fits(a.get("line", ""), 188, 3, k + " ally")
+		for act in e[k].get("acts", {}).values():
+			for l in [act.get("line", ""), act.get("again", "")]:
+				fits(l, 188, 3, k + " act")
+		for pair in e[k].get("actions", []):
+			fits(pair[1], 45, 1, k + " action label")
+	var pz: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/puzzles.json"))
+	for q in pz.get("quizzes", {}).values():
+		for x in q.questions:
+			fits(x.q, 244, 1, "quiz question")
+			for o in x.options:
+				fits("▶ " + o, 230, 1, "quiz option")
 	var en: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/endings.json"))
 	for x in en.endings:
 		fits(x.title, 160, 1, "ending title")

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Exports Akatekin for macOS, Windows and Linux into dist/*.zip.
-# Usage: ./package.sh [macos|windows|linux ...]   (default: all)
+# Exports Akatekin for macOS, Windows, Linux and the web (itch.io) into dist/*.zip.
+# Usage: ./package.sh [macos|windows|linux|web ...]   (default: macos windows linux)
 # Env: GODOT=/path/to/godot  (default: godot on PATH, else /Applications/Godot.app)
 set -euo pipefail
 
@@ -74,12 +74,21 @@ pack_dir() {
   replace "$WORK/Akatekin-$name.zip" "$DIST/Akatekin-$name.zip"
 }
 
+# itch.io HTML5 upload: index.html at the root of the zip. Single-threaded, so no special server headers.
+pack_web() {
+  mkdir -p "$WORK/web"
+  export_preset "Web" "$WORK/web/index.html"
+  (cd "$WORK/web" && zip -q -X -r "$WORK/Akatekin-Web.zip" .)
+  replace "$WORK/Akatekin-Web.zip" "$DIST/Akatekin-Web.zip"
+}
+
 for target in "${TARGETS[@]}"; do
   case "$target" in
     macos) pack_macos ;;
     windows) pack_dir "Windows" "Windows" "Akatekin.exe" ;;
     linux) pack_dir "Linux" "Linux" "Akatekin.x86_64" ;;
-    *) echo "Unknown target: $target (use macos, windows, linux)" >&2; exit 1 ;;
+    web) pack_web ;;
+    *) echo "Unknown target: $target (use macos, windows, linux, web)" >&2; exit 1 ;;
   esac
 done
 

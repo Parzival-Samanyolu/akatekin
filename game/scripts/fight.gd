@@ -23,6 +23,9 @@ var kicks := 0
 var talks := 0
 var rounds := 1
 var rewarded := false
+# Custom ACT options (encounter "acts"): how often each was used, and the reply to the last one.
+var acts := {}
+var reply := ""
 
 var _config: Dictionary = {}
 var _stats: Dictionary = {}
@@ -48,6 +51,8 @@ func start(config: Dictionary, stats: Dictionary) -> void:
 	rounds = 1
 	rewarded = false
 	invulnerable = 0.0
+	acts = {}
+	reply = ""
 	_begin_round()
 
 
@@ -62,6 +67,7 @@ func tick(delta: float, direction: Vector2) -> void:
 func act(action: String) -> void:
 	if phase != "choose":
 		return
+	reply = ""
 	match action:
 		"kick":
 			kicks += 1
@@ -83,13 +89,33 @@ func act(action: String) -> void:
 				_finish("spared")
 		"food":
 			_next_round()
+		_:
+			var info: Dictionary = _config.get("acts", {}).get(action, {})
+			if info.is_empty():
+				return
+			acts[action] = int(acts.get(action, 0)) + 1
+			_stats["persuasion"] = int(_stats.get("persuasion", 0)) + 1
+			reply = String(info.get("line" if acts[action] == 1 else "again", info.get("line", "")))
+			_next_round()
 
 
+# spare_needs keys: kick, talk, either (kick + talk), or the id of a custom act.
 func can_spare() -> bool:
 	var needs: Dictionary = _config.get("spare_needs", {})
-	return kicks >= int(needs.get("kick", 0)) \
-		and talks >= int(needs.get("talk", 0)) \
-		and kicks + talks >= int(needs.get("either", 0))
+	for key in needs:
+		var have := 0
+		match key:
+			"kick":
+				have = kicks
+			"talk":
+				have = talks
+			"either":
+				have = kicks + talks
+			_:
+				have = int(acts.get(key, 0))
+		if have < int(needs[key]):
+			return false
+	return true
 
 
 func submit(text: String) -> bool:

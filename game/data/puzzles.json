@@ -1,0 +1,30 @@
+{
+  "quizzes": {
+    "math_gate": {
+      "intro": "math_gate_intro",
+      "questions": [
+        {"q": "Tabela soruyor: 15 + 27 = ?", "options": ["32", "42", "52"], "answer": 1}
+      ],
+      "reward": {"xp": 5, "coins": 0}
+    },
+    "gorkem": {
+      "questions": [
+        {"teach": "gorkem_l1", "q": "6 × 7 = ?", "options": ["36", "42", "48"], "answer": 1},
+        {"teach": "gorkem_l2", "q": "2 + 3 × 4 = ?", "options": ["20", "14", "24"], "answer": 1},
+        {"teach": "gorkem_l3", "q": "x + 5 = 12 ise x = ?", "options": ["7", "17", "5"], "answer": 0}
+      ],
+      "reward": {"xp": 25, "coins": 15}
+    }
+  },
+  "prune": {
+    "cinar": {
+      "time": 20,
+      "reach": 9,
+      "locks": [[160, 40], [138, 46], [182, 46], [118, 62], [202, 62], [142, 66], [178, 66], [126, 84], [194, 84], [160, 84], [146, 28], [174, 28]],
+      "sets": "cinar",
+      "won": "cinar_won",
+      "lost": "cinar_lost",
+      "reward": {"xp": 15, "coins": 10}
+    }
+  }
+}

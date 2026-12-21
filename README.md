@@ -14,10 +14,12 @@ godot --headless --script ../tests/fight.gd
 godot --headless --script ../tests/state.gd
 godot --headless --script ../tests/route.gd
 godot --headless --script ../tests/chapters.gd   # later chapters, all endings, data references
+godot --headless --script ../tests/puzzles.gd    # math village, pruning, cabin, Yavuz
 godot --headless --script ../tests/font.gd       # every character has a glyph, every line fits its box
 godot --headless --script ../tests/shots.gd      # screenshots to .superpowers/shots (no window)
 godot --headless --script ../tools/make_icon.gd  # redraws game/icon.png
 cd .. && ./package.sh                # dist/Akatekin-macOS.zip, -Windows.zip, -Linux.zip
+./package.sh web                     # dist/Akatekin-Web.zip for itch.io (HTML5, index.html at the root)
 ```
 Needs Godot 4.8 and its export templates (Editor → Manage Export Templates).
 

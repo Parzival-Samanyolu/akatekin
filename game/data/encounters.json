@@ -214,11 +214,11 @@
   "debate1": {
     "actor": "debater",
     "flavor": [
-      "Münazaracı defterini açtı. Üç sayfa kaynakça var.",
+      "Delege defterini açtı. Üç sayfa kaynakça var.",
       "“Murad kendini kurtaramaz mı sanki?” Haklı olabilir.",
-      "Münazaracı süre tutuyor. Senin süren bitti."
+      "Delege süre tutuyor. Senin süren bitti."
     ],
-    "name": "Münazaracı",
+    "name": "Delege",
     "words": [
       "eşitlik",
       "hak",
@@ -249,7 +249,7 @@
       "“Kaynağın ne?” Kaynağın Ekojan. Yetmiyor.",
       "Münazaracı kahvesini içiyor. Senin kahven yok."
     ],
-    "name": "Münazaracı",
+    "name": "Delege",
     "words": [
       "argüman",
       "kanıt",
@@ -275,16 +275,51 @@
   "zehra": {
     "actor": "zehra",
     "flavor": [
-      "Zehra kollarını kavuşturdu. Çayır bile sustu.",
-      "Zehra: “Bir kahraman daha. Ne kadar orijinal.”",
-      "Zehra’nın itirazları alfabetik sırada geliyor."
+      "Zehra kürsüye çıktı. Bütün delegeler sustu, çayır bile.",
+      "Zehra: “Kahramanlar neden hep erkek? Bunu gündeme alıyorum.”",
+      "Zehra Putin’i üçüncü kez kınadı. Kelebekler alkışladı.",
+      "Zehra’nın notları renk renk. Sen kalemini unuttun."
     ],
     "name": "Zehra",
+    "actions": [
+      [
+        "point",
+        "Söz al"
+      ],
+      [
+        "motion",
+        "Önerge"
+      ],
+      [
+        "source",
+        "Kaynak"
+      ],
+      [
+        "spare",
+        "Oyla"
+      ]
+    ],
+    "acts": {
+      "point": {
+        "line": "Söz hakkı aldın. Zehra saati başlattı: “Doksan saniyen var, delege.”",
+        "again": "Zehra: “Söz hakkını zaten kullandın. Usule uy!”"
+      },
+      "motion": {
+        "line": "Önergen: “Murad serbest bırakılsın.” Zehra: “Destekliyorum. Bir de Putin’i kınayan madde ekle.”",
+        "again": "Zehra: “Aynı önergeyi iki kez veremezsin. Kurallar böyle.”"
+      },
+      "source": {
+        "line": "BM Şartı’ndan bir madde okudun. Zehra kaşını kaldırdı: “Kaynak gösteren ilk kahraman.”",
+        "again": "Zehra: “Bu kaynağı biliyorum. Tekrar etmek argüman değildir.”"
+      }
+    },
     "words": [
-      "hayır",
-      "asla",
       "itiraz!",
-      "kanıtla"
+      "usul!",
+      "veto",
+      "kanıt?",
+      "kınadık",
+      "eşitlik"
     ],
     "enemy_hp": 50,
     "kick_damage": 10,
@@ -296,7 +331,9 @@
     "ball_chance": 0.0,
     "invulnerable": 1.0,
     "spare_needs": {
-      "talk": 3
+      "point": 1,
+      "motion": 1,
+      "source": 1
     },
     "reward": {
       "xp": 40,
