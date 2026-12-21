@@ -5,7 +5,7 @@ Godot 4.8 (GDScript). The whole story is in `game/data/*.json`; the engine is in
 ## Play / run
 - Players: unzip `dist/Akatekin-<system>.zip` and double-click. macOS: first launch right-click → Open (the app is not notarized).
 - Developers: `godot --path game` (or open `game/project.godot` in Godot).
-- Controls: arrows/WASD move, Z/Enter talk/confirm, X/Esc bag/cancel, C cheat code in a fight (after Halil Efe's 10th talk).
+- Controls: arrows/WASD move, Z/Enter talk/confirm, X/Esc bag/cancel, C cheat code in a fight (after Halil Efe's 10th talk). On phones an on-screen D-pad and Z/X buttons appear; tapping text moves it on.
 
 ## Test and build
 ```
@@ -15,6 +15,7 @@ godot --headless --script ../tests/state.gd
 godot --headless --script ../tests/route.gd
 godot --headless --script ../tests/chapters.gd   # later chapters, all endings, data references
 godot --headless --script ../tests/puzzles.gd    # math village, pruning, cabin, Yavuz
+godot --headless --script ../tests/touch.gd      # phone controls: on-screen D-pad and Z/X
 godot --headless --script ../tests/font.gd       # every character has a glyph, every line fits its box
 godot --headless --script ../tests/shots.gd      # screenshots to .superpowers/shots (no window)
 godot --headless --script ../tools/make_icon.gd  # redraws game/icon.png

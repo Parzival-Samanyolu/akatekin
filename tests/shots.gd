@@ -172,5 +172,13 @@ func _run() -> void:
 	goto("kagan")
 	shot("41-gabar")
 	talk_shot("kagan", "42-kagan")
+	g.touch_ui = true
+	g.pad_dir = Vector2.RIGHT
+	goto("kagan")
+	shot("43-touch-world")
+	talk_shot("kagan", "44-touch-dialog")
+	g.pad_dir = Vector2.ZERO
+	g.open_title()
+	shot("45-touch-title")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://shot_slot.json"))
 	quit()

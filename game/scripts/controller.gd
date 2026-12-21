@@ -18,6 +18,13 @@ const WALK_FRAME := 0.15
 const MAX_DELTA := 0.1
 const PAUSE_AFTER := ".!?…"
 const PAUSE_TIME := 0.25
+# Touch controls (phones have no keyboard): a D-pad bottom left, Z and X buttons bottom right.
+const PAD_CENTER := Vector2(34, 138)
+const PAD_RADIUS := 26.0
+const PAD_DEAD := 6.0
+const BUTTON_Z := Vector2(294, 132)
+const BUTTON_X := Vector2(266, 156)
+const BUTTON_RADIUS := 14.0
 const FIGHT_ACTIONS := [["kick", "Tekme"], ["talk", "Konuş"], ["spare", "Bağışla"], ["food", "Yemek"]]
 
 var state: State
@@ -50,6 +57,9 @@ var ending := ""
 var fight_cfg: Dictionary = {}
 var allies: Array = []
 var save_path := "user://slot.json"
+var touch_ui := false
+var pad_dir := Vector2.ZERO
+var touch_down := {}
 var prune: Prune
 var prune_id := ""
 var quiz := ""
@@ -74,6 +84,7 @@ var _quiz_step := 0
 var _quiz_owner := ""
 var _quiz_then := Callable()
 var _prune_owner := ""
+var _pad_finger := -1
 
 
 func _init() -> void:
@@ -95,6 +106,7 @@ func _init() -> void:
 	_edit.size.x = 450.0
 	_edit.text_changed.connect(func(t: String) -> void: typed = t)
 	_edit.text_submitted.connect(func(t: String) -> void: submit_code(t))
+	touch_ui = DisplayServer.is_touchscreen_available()
 	open_title()
 
 
@@ -231,6 +243,8 @@ func _process(delta: float) -> void:
 func _held_direction() -> Vector2:
 	var x := int(_held(KEY_D, KEY_RIGHT)) - int(_held(KEY_A, KEY_LEFT))
 	var y := int(_held(KEY_S, KEY_DOWN)) - int(_held(KEY_W, KEY_UP))
+	if x == 0 and y == 0:
+		return pad_dir
 	return Vector2(x, y)
 
 
@@ -246,6 +260,12 @@ func _input(ev: InputEvent) -> void:
 
 
 func _unhandled_input(ev: InputEvent) -> void:
+	if ev is InputEventScreenTouch:
+		touch(ev.index, ev.position, ev.pressed)
+		return
+	if ev is InputEventScreenDrag:
+		drag(ev.index, ev.position)
+		return
 	if mode == "code" or not (ev is InputEventKey) or not ev.pressed or ev.echo:
 		return
 	var action := _key_action(ev)
@@ -279,6 +299,47 @@ func _key_action(ev: InputEventKey) -> String:
 		KEY_D:
 			return "right"
 	return ""
+
+
+# ---------------------------------------------------------------- touch
+
+# A finger down or up at pos (in the 320x180 game screen).
+func touch(index: int, pos: Vector2, pressed: bool) -> void:
+	touch_ui = true
+	if not pressed:
+		touch_down.erase(index)
+		if index == _pad_finger:
+			_pad_finger = -1
+			pad_dir = Vector2.ZERO
+		queue_redraw()
+		return
+	if pos.distance_to(PAD_CENTER) <= PAD_RADIUS + 8.0:
+		_pad_finger = index
+		drag(index, pos)
+	elif pos.distance_to(BUTTON_Z) <= BUTTON_RADIUS + 4.0:
+		touch_down[index] = "accept"
+		press("accept")
+	elif pos.distance_to(BUTTON_X) <= BUTTON_RADIUS + 4.0:
+		touch_down[index] = "cancel"
+		press("cancel")
+	elif mode in ["title", "dialog", "end"]:
+		press("accept")
+
+
+func drag(index: int, pos: Vector2) -> void:
+	if index != _pad_finger:
+		return
+	var d := pos - PAD_CENTER
+	var dir := Vector2.ZERO
+	if d.length() > PAD_DEAD:
+		var a := d.normalized()
+		dir = Vector2(signf(a.x) if absf(a.x) > 0.38 else 0.0, signf(a.y) if absf(a.y) > 0.38 else 0.0)
+	if dir != pad_dir:
+		pad_dir = dir
+		if dir != Vector2.ZERO:
+			var action := ("right" if dir.x > 0 else "left") if absf(d.x) >= absf(d.y) else ("down" if dir.y > 0 else "up")
+			press(action)
+	queue_redraw()
 
 
 # ---------------------------------------------------------------- helpers

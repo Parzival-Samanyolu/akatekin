@@ -55,6 +55,8 @@ func _draw() -> void:
 			text("Kodu yaz, Enter ile onayla. Esc: vazgeç", Vector2(76, 81), 7, GOLD, 168)
 			frame(Rect2(78, 103, 164, 14), Color("0b0a14"), PAPER)
 			text(typed + ("_" if int(clock * 3) % 2 == 0 else ""), Vector2(82, 113), 8, PAPER)
+	if touch_ui and not mode in ["code", "dialog"]:
+		draw_touch()
 	if notice != "":
 		var w := measure(notice) + 12.0
 		var y := 112.0 if encounter != "" else 15.0
@@ -315,3 +317,29 @@ func branch(a: Vector2, b: Vector2) -> void:
 	for i in n:
 		var p := a.lerp(b, float(i) / maxf(n, 1))
 		box(p.x - 1, p.y - 1, 3, 3, "5b3a26")
+
+
+func disc(c: Vector2, r: float, col: Color) -> void:
+	for y in range(-int(r), int(r) + 1):
+		var w := floorf(sqrt(r * r - y * y))
+		box(c.x - w, c.y + y, w * 2 + 1, 1, col)
+
+
+# On-screen D-pad and Z/X buttons for phones.
+func draw_touch() -> void:
+	disc(PAD_CENTER, PAD_RADIUS, Color(INK, .45))
+	disc(PAD_CENTER, PAD_RADIUS - 2, Color(PAPER, .12))
+	for d in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
+		var on: bool = (d.x != 0 and signf(pad_dir.x) == d.x) or (d.y != 0 and signf(pad_dir.y) == d.y)
+		var tip: Vector2 = PAD_CENTER + d * 18
+		var col: Color = Color(GOLD, .9) if on else Color(PAPER, .55)
+		for i in 4:
+			var side: Vector2 = Vector2(-d.y, d.x) * (3 - i)
+			var at: Vector2 = tip - d * i
+			box(minf(at.x - side.x, at.x + side.x), minf(at.y - side.y, at.y + side.y), absf(side.x) * 2 + 1, absf(side.y) * 2 + 1, col)
+	disc(PAD_CENTER + pad_dir.normalized() * 8 if pad_dir != Vector2.ZERO else PAD_CENTER, 6, Color(PAPER, .35))
+	for b in [[BUTTON_Z, "Z", "accept"], [BUTTON_X, "X", "cancel"]]:
+		var held: bool = touch_down.values().has(b[2])
+		disc(b[0], BUTTON_RADIUS, Color(INK, .5))
+		disc(b[0], BUTTON_RADIUS - 2, Color(GOLD, .6) if held else Color(PAPER, .22))
+		text(b[1], b[0] + Vector2(-8, 4), 8, PAPER, 17, HORIZONTAL_ALIGNMENT_CENTER)

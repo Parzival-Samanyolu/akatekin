@@ -18,12 +18,13 @@ Godot 4.8 game for Murad's class. The original brief is in `game-prompt.md`, the
 - Han Sarayı: talking to Giray Han first plays a cutscene where Sarp tries to assassinate him and Süleyman saves him with a tennis ball (`prelude` on a character). Sarp then stays in the palace (`appears`).
 - Zehra is now a Model UN debater (anti-Putin, feminist) who blocks the meadow: custom ACT buttons Söz al / Önerge / Kaynak / Oyla (`actions` + `acts` in encounters.json, `spare_needs` can name an act). She lets you pass and still doesn't join. The two debaters are now MUN delegates.
 - Gabar dağı (snowy side area, sign at the top of Han yolu): Kağan Efe, a private security guard on skis, checks your ID.
+- Phones: on-screen D-pad (bottom left) and Z/X buttons (bottom right) appear on touch screens; tapping text or the title moves on. Keyboard still works. `tests/touch.gd` plays the start by touch only.
 - Rodin's laptop is a ThinkPad (black lid, red TrackPoint).
 - Engine: character keys `quiz`, `prelude`, `appears`, role `prune`; fight hints that wrap move up inside the box.
 - Web build for itch.io: `./package.sh web` → `dist/Akatekin-Web.zip` (single-threaded, no special headers needed).
 
 ## Verify
-From `game/`, each with a timeout (a parse error hangs the runner): `godot --headless --script ../tests/{font,fight,state,route,chapters,puzzles}.gd`. All six pass. `tests/chapters.gd` plays every later chapter, all three endings and the default ending, and checks every data reference.
+From `game/`, each with a timeout (a parse error hangs the runner): `godot --headless --script ../tests/{font,fight,state,route,chapters,puzzles,touch}.gd`. All seven pass. `tests/chapters.gd` plays every later chapter, all three endings and the default ending, and checks every data reference.
 
 ## Build
 `./package.sh` → `dist/Akatekin-{macOS,Windows,Linux}.zip` (rebuilt 2026-12-18 with everything above). The Mac app is installed at `/Applications/Akatekin.app` and runs headless without errors (`--headless --quit-after 120`). Windows and Linux builds have never been run. `dist/Akatekin.app` is an old leftover folder and is not part of the build.
