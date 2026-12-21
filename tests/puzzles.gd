@@ -193,6 +193,18 @@ func _init() -> void:
 	c.press("accept")
 	check(c.s.map == "forest", "cabin → forest")
 
+	# Gabar dağı: Kağan Efe, a private security guard on skis, checks your ID
+	c.s.map = "road"
+	go("gabarpath")
+	c.press("accept")
+	check(c.s.map == "gabar", "road → Gabar dağı")
+	var k1 := talk("kagan")
+	var k2 := talk("kagan")
+	check(k1[0][0] == "kagan" and k1[0][1] == c.dialogue.kagan[0] and k2[0][1] == c.dialogue.kagan[1], "kagan checks your ID")
+	go("gabarback")
+	c.press("accept")
+	check(c.s.map == "road", "Gabar dağı → road")
+
 	# Save and load keep the puzzle flags
 	go("forest_star")
 	c.press("accept")

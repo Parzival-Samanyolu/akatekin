@@ -17,6 +17,7 @@ Godot 4.8 game for Murad's class. The original brief is in `game-prompt.md`, the
 - Yavuz (Sleeping Beauty) sleeps on the coast, in the math village, in the bazaar and next to the Han's throne. Nobody wakes him.
 - Han Sarayı: talking to Giray Han first plays a cutscene where Sarp tries to assassinate him and Süleyman saves him with a tennis ball (`prelude` on a character). Sarp then stays in the palace (`appears`).
 - Zehra is now a Model UN debater (anti-Putin, feminist) who blocks the meadow: custom ACT buttons Söz al / Önerge / Kaynak / Oyla (`actions` + `acts` in encounters.json, `spare_needs` can name an act). She lets you pass and still doesn't join. The two debaters are now MUN delegates.
+- Gabar dağı (snowy side area, sign at the top of Han yolu): Kağan Efe, a private security guard on skis, checks your ID.
 - Rodin's laptop is a ThinkPad (black lid, red TrackPoint).
 - Engine: character keys `quiz`, `prelude`, `appears`, role `prune`; fight hints that wrap move up inside the box.
 - Web build for itch.io: `./package.sh web` → `dist/Akatekin-Web.zip` (single-threaded, no special headers needed).

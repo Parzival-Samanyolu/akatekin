@@ -1,6 +1,7 @@
 {
  "coast":{"name":"Kırım kıyısı","theme":"coast"},
  "road":{"name":"Han yolu","theme":"road"},
+ "gabar":{"name":"Gabar dağı","theme":"snow"},
  "town":{"name":"Kütahya","theme":"town"},
  "usb":{"name":"Bilge’nin evi","theme":"house"},
  "console":{"name":"Halil Efe’nin evi","theme":"gamer"},

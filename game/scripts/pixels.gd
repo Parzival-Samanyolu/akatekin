@@ -5,7 +5,7 @@ const PAPER = Color('fff0cb')
 const GOLD = Color('ffcb61')
 const MINT = Color('7bdfbd')
 const ROSE = Color('ff8272')
-const COATS = {"kekoreis":"7c2235","debater":"3e7a8c","zehra":"8a4fa0","taxman":"6a5a3a","taxboss":"4a3a2a","suleyman":"e8e4da","giray":"8c1f2f","ethem":"5f7a3a","murad":"3f5f8f","hero":"323449","mayor":"ded0b6","ekojan":"879a5e","rodin":"4c769c","talker":"e5cf99","keko":"ab3c54","halil":"594c89","bilge":"399c91","mehmet":"ba8730","asko":"5a2a8a","gorkem":"6b5b3e","cinar":"3f7a4a","omer":"2f4fa8","aras":"8a5a2a","sarp":"262433","yavuz":"4a6fa5"}
+const COATS = {"kekoreis":"7c2235","debater":"3e7a8c","zehra":"8a4fa0","taxman":"6a5a3a","taxboss":"4a3a2a","suleyman":"e8e4da","giray":"8c1f2f","ethem":"5f7a3a","murad":"3f5f8f","hero":"323449","mayor":"ded0b6","ekojan":"879a5e","rodin":"4c769c","talker":"e5cf99","keko":"ab3c54","halil":"594c89","bilge":"399c91","mehmet":"ba8730","asko":"5a2a8a","gorkem":"6b5b3e","cinar":"3f7a4a","omer":"2f4fa8","aras":"8a5a2a","sarp":"262433","yavuz":"4a6fa5","kagan":"2b3a55"}
 const KUMRAL = Color('a8764a')
 
 # When raster is set, everything is painted into that Image instead of the canvas (headless screenshots).
@@ -243,6 +243,14 @@ func person(id,dir,walk):
 		if not back:
 			box(f-4,-20,9,4,'e8e4da')
 			box(f-3,-16,7,1,'e8e4da')
+	if id=='kagan':
+		box(-w+4,-15,2*w-8,2,GOLD)
+		box(-w+4,-11,2*w-8,1,GOLD)
+		box(-6,-31,12,4,'2b3a55')
+		box(-7,-28,14,1,INK)
+		box(-15,-1,30,2,ROSE)
+		box(14,-3,2,2,ROSE)
+		for side in [-1,1]: box(side*11,-20,1,19,'d9dfe8')
 	if id=='sarp':
 		box(-7,-32,14,7,'262433')
 		box(-7,-26,2,8,'262433')
@@ -282,6 +290,9 @@ func landscape(theme):
 		return
 	if theme=='court':
 		court()
+		return
+	if theme=='snow':
+		snow()
 		return
 	if theme in ['gamer','house']:
 		box(0,0,320,180,'53314b')
@@ -368,6 +379,29 @@ func landscape(theme):
 				box(40,93,3,3,'d7f05a')
 			for i in 6: box(i*53+30,150-i*7%20,3,2,ROSE)
 	for x in [0,317]: pine(x,174,49)
+
+# Gabar dağı: snowy peaks, a ski slope, snowy pines and falling snow.
+func snow():
+	for i in 9: box(0,i*8,320,8,Color('5a6f9c').lerp(Color('c9d8ee'),i/7.0))
+	for k in 5:
+		var cx=k*80-10+(k%2)*14
+		var top=26+(k%3)*8
+		for i in range((80-top)/2):
+			box(cx-i*3,top+i*2,i*6+1,2,'f4f8ff' if i<6 else '8a9cc0')
+			if i>=6: box(cx-i*3,top+i*2,i*2,2,'7384aa')
+	box(0,80,320,100,'e8eef7')
+	for i in 30: box(i*11,78-i*i%5,12,6,'dfe7f2')
+	for i in 60:
+		var x=i*53%320
+		var y=86+i*29%80
+		box(x,y,3,1,'c5d2e6')
+	for x in [10,40,280,308]:
+		pine(x,96+x%7,54)
+		box(x-6,96+x%7-40,12,2,PAPER)
+	for i in 70:
+		var x=(i*67+int(clock*12*(1+i%3)))%320
+		var y=(i*41+int(clock*20*(1+i%2)))%180
+		box(x,y,1,1,PAPER)
 
 func bazaar():
 	for k in 3:

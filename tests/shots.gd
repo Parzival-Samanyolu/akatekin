@@ -169,5 +169,8 @@ func _run() -> void:
 	goto("sarp")
 	shot("39-palace-sarp")
 	talk_shot("sarp", "40-sarp")
+	goto("kagan")
+	shot("41-gabar")
+	talk_shot("kagan", "42-kagan")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://shot_slot.json"))
 	quit()
