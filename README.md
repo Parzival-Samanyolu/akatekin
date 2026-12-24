@@ -1,11 +1,54 @@
-# Şeyhül Şah Akatekin
+<p align="center"><img src="game/icon.png" width="128" alt="Akatekin icon"></p>
 
-Godot 4.8 (GDScript). The whole story is in `game/data/*.json`; the engine is in `game/scripts/`.
+<h1 align="center">Şeyhül Şah Akatekin</h1>
 
-## Play / run
-- Players: unzip `dist/Akatekin-<system>.zip` and double-click. macOS: first launch right-click → Open (the app is not notarized).
-- Developers: `godot --path game` (or open `game/project.godot` in Godot).
-- Controls: arrows/WASD move, Z/Enter talk/confirm, X/Esc bag/cancel, C cheat code in a fight (after Halil Efe's 10th talk). On phones an on-screen D-pad and Z/X buttons appear; tapping text moves it on.
+<p align="center">
+  A funny Undertale-style adventure on the road from the Crimean coast to the Khan's palace.<br>
+  Made for and about a school class. The game is in Turkish.
+</p>
+
+<p align="center">
+  <a href="https://parzival-samanyolu.itch.io/akatekin"><strong>▶ Play it in your browser</strong></a><br>
+  Free, on a computer or a phone, with nothing to install
+</p>
+
+## The game
+
+You are Şeyhül Şah Akatekin, and you have to get Murad back from Giray Han.
+
+- **Seven chapters:** Kırım kıyısı, Han yolu, Kütahya, Keko ormanı, Akmescit, Bahçesaray and Han Sarayı, with side areas for people who look around.
+- **Fight or talk.** Dodge flying words, knives and tennis balls, then kick, persuade, spare or eat.
+- **Three endings.** Which one you get depends on how you treated people along the way.
+- **Mini games and jokes:** math questions, a hair-pruning race, a Model UN debate and a secret tennis court.
+
+### Controls
+
+| | Keyboard | Phone |
+|---|---|---|
+| Move | Arrows or WASD | On-screen D-pad |
+| Talk, confirm | Z or Enter | Z button, or tap the text |
+| Bag, cancel | X or Esc | X button |
+| Cheat code | C in a fight, after Halil Efe's 10th talk | |
+
+Your game is saved at the stars, so touch one before a hard fight.
+
+### Not there yet
+
+There is no sound, and the characters are simple drawn figures for now. The browser version is the newest. The [Windows download](https://github.com/Parzival-Samanyolu/akatekin/releases/tag/v1.0.0) is an older, untested build without the latest scenes.
+
+---
+
+The rest of this page is for people who want to change the game or add to it.
+
+## Work on it
+
+It's made with Godot 4.8 (GDScript). The whole story is in `game/data/*.json`; the engine is in `game/scripts/`.
+
+```
+git clone https://github.com/Parzival-Samanyolu/akatekin.git
+cd akatekin
+godot --path game        # or open game/project.godot in Godot
+```
 
 ## Test and build
 ```
@@ -22,17 +65,18 @@ godot --headless --script ../tools/make_icon.gd  # redraws game/icon.png
 cd .. && ./package.sh                # dist/Akatekin-macOS.zip, -Windows.zip, -Linux.zip
 ./package.sh web                     # dist/Akatekin-Web.zip for itch.io (HTML5, index.html at the root)
 ```
-Needs Godot 4.8 and its export templates (Editor → Manage Export Templates).
+Needs Godot 4.8 and its export templates (Editor → Manage Export Templates). The zips land in `dist/`. The macOS app isn't notarized, so right-click it and choose Open the first time.
 
 ## Files
 | File | What it holds |
 |---|---|
-| `levels.json` | maps: name, scenery `theme` (coast, road, town, house, gamer, forest, court, meadow, bazaar, palace) |
+| `levels.json` | maps: name, scenery `theme` (coast, road, snow, town, house, gamer, math, forest, cabin, court, meadow, bazaar, palace) |
 | `characters.json` | everyone/everything on a map: NPCs, enemies, save stars, exits |
 | `dialogue.json` | all Turkish text, referenced by key |
 | `encounters.json` | fight tuning: HP, damage, bullet words, spare rule, reward |
 | `items.json`, `shops.json` | food (heal, price) and what each shop sells |
 | `progression.json` | gift amount/cooldown, XP per level, `hp_per_level` |
+| `puzzles.json` | quizzes and the pruning mini game |
 | `endings.json` | ending rules, titles, texts and the final fight for each ending |
 
 Route: coast → Han yolu → Kütahya → Keko ormanı (secret tennis court behind the top-left trees) → Akmescit çayırı (Zehra) → Bahçesaray çarşısı (Ethem, tax collectors) → Han Sarayı (Süleyman, Giray Han, ending).
